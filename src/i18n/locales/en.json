@@ -1,0 +1,97 @@
+{
+  "common": {
+    "appName": "Velvet",
+    "back": "Back",
+    "leave": "Disconnect",
+    "retry": "Try again",
+    "partner": "Your partner",
+    "demo": "Demo mode · a virtual partner is waiting"
+  },
+  "home": {
+    "eyebrow": "Intimacy without distance",
+    "title": "Feel close,\nfrom anywhere.",
+    "subtitle": "Every pulse, wave and heartbeat you send is felt the instant you send it.",
+    "control": {
+      "title": "Take control",
+      "description": "Set the rhythm. They feel every touch."
+    },
+    "receive": {
+      "title": "Let go",
+      "description": "Share your code and surrender to their touch."
+    }
+  },
+  "control": {
+    "title": "Take control",
+    "join": {
+      "title": "Enter their code",
+      "subtitle": "Your partner will find it on their Let go screen.",
+      "codeLabel": "Pairing code",
+      "connect": "Connect"
+    },
+    "status": {
+      "connected": "Connected to {{name}}",
+      "live": "{{name}} is feeling it"
+    },
+    "intensity": "Intensity",
+    "rhythm": "Rhythm",
+    "duration": "Duration",
+    "send": "Send vibration",
+    "stop": "Stop · {{time}}",
+    "notices": {
+      "stopped": "{{name}} stopped the vibration",
+      "interrupted": "{{name}}'s phone paused the vibration"
+    }
+  },
+  "receive": {
+    "title": "Let go",
+    "hosting": {
+      "title": "Your private code",
+      "subtitle": "Share it only with the one you want in control.",
+      "creating": "Opening your private room…",
+      "waiting": "Waiting for your partner to connect…",
+      "share": "Share code",
+      "shareMessage": "Join me on $t(common.appName) with my code {{code}}\n{{url}}"
+    },
+    "playback": {
+      "connected": "Connected to {{name}}",
+      "live": "Feeling {{name}}'s touch",
+      "idleTitle": "Waiting for {{name}}",
+      "idleHint": "Keep this screen open to feel every touch.",
+      "details": "{{intensity}}% · {{time}} left",
+      "stop": "Stop"
+    }
+  },
+  "patterns": {
+    "steady": "Steady",
+    "pulse": "Pulse",
+    "wave": "Wave",
+    "heartbeat": "Heartbeat",
+    "tease": "Tease",
+    "surge": "Surge"
+  },
+  "duration": {
+    "seconds": "{{count}}s",
+    "minutes": "{{count}}m"
+  },
+  "link": {
+    "failures": {
+      "unreachable": "We couldn't reach the server. Check your connection and try again.",
+      "room-not-found": "No one is waiting with that code.",
+      "room-full": "Someone else is already in control.",
+      "invalid-request": "Something went wrong. Please try again.",
+      "connection-lost": "The connection was lost.",
+      "partner-left": "Your partner disconnected."
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "profile": "Profile",
+    "displayName": "Your name",
+    "displayNamePlaceholder": "How your partner sees you",
+    "language": "Language",
+    "connection": "Connection",
+    "connectionDemo": "Demo · virtual partner",
+    "connectionLive": "Live server",
+    "version": "Version {{version}}"
+  }
+}
