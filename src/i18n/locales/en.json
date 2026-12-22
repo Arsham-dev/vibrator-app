@@ -5,7 +5,7 @@
     "leave": "Disconnect",
     "retry": "Try again",
     "partner": "Your partner",
-    "demo": "Demo mode · a virtual partner is waiting"
+    "noServer": "No server configured · pairing is off"
   },
   "home": {
     "eyebrow": "Intimacy without distance",
@@ -80,7 +80,8 @@
       "room-full": "Someone else is already in control.",
       "invalid-request": "Something went wrong. Please try again.",
       "connection-lost": "The connection was lost.",
-      "partner-left": "Your partner disconnected."
+      "partner-left": "Your partner disconnected.",
+      "not-configured": "This build has no server address, so it can't connect to your partner."
     }
   },
   "settings": {
@@ -90,7 +91,7 @@
     "displayNamePlaceholder": "How your partner sees you",
     "language": "Language",
     "connection": "Connection",
-    "connectionDemo": "Demo · virtual partner",
+    "connectionMissing": "No server configured",
     "connectionLive": "Live server",
     "version": "Version {{version}}"
   }

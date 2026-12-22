@@ -67,11 +67,11 @@ export function HomeScreen() {
             onPress={() => router.push('/receive')}
           />
         </Animated.View>
-        {linkClient.mode === 'demo' ? (
-          <Animated.View entering={FadeInDown.delay(450).duration(700)} style={styles.demo}>
-            <PulseDot color={colors.accent} />
-            <Text variant="caption" tone="faint">
-              {t('common.demo')}
+        {linkClient.mode === 'unconfigured' ? (
+          <Animated.View entering={FadeInDown.delay(450).duration(700)} style={styles.notice}>
+            <PulseDot color={colors.danger} />
+            <Text variant="caption" tone="danger">
+              {t('common.noServer')}
             </Text>
           </Animated.View>
         ) : null}
@@ -114,7 +114,7 @@ const styles = StyleSheet.create({
     gap: space.md,
     paddingBottom: space.md,
   },
-  demo: {
+  notice: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',

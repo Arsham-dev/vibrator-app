@@ -2,9 +2,10 @@ import type { Unsubscribe } from '@/lib/emitter';
 
 import type { PeerMessage, Profile, ServerFailure } from './protocol';
 
-export type LinkMode = 'demo' | 'live';
+export type LinkMode = 'live' | 'unconfigured';
 
-export type LinkFailure = ServerFailure | 'unreachable' | 'connection-lost' | 'partner-left';
+export type LinkFailure =
+  ServerFailure | 'unreachable' | 'connection-lost' | 'partner-left' | 'not-configured';
 
 export type LinkEvent =
   | { type: 'partner-joined'; partner: Profile }

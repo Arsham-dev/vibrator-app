@@ -2,7 +2,7 @@
 
 A remote vibration app built with Expo. One person takes control, the other lets go: the controller sets the intensity, rhythm and duration, and the receiver's phone vibrates in real time.
 
-This repository is the mobile app only. The realtime server will live in its own project. Until then the app runs in a demo mode with a virtual partner, and the [protocol](#protocol) the server has to speak is documented below.
+This repository is the mobile app only. The realtime server lives in its own project; the [protocol](#protocol) it has to speak is documented below. The app needs a server to pair two phones: without one it never connects to anyone.
 
 ## Getting started
 
@@ -13,15 +13,6 @@ npx expo start
 
 Open the app in Expo Go by scanning the QR code: with the Camera app on iOS, or from inside Expo Go on Android. Every native module the app uses ships with Expo Go, so no development build is needed. Vibration only works on a real phone; simulators and emulators stay silent.
 
-### Demo mode
-
-With no server configured, a virtual partner named Luna plays the other side:
-
-- **Let go**: you get a code, Luna joins after a few seconds and starts playing rhythms on your phone.
-- **Take control**: enter any six-digit code. Luna joins, and your sessions run as they would with a real partner.
-
-The home screen shows a "Demo mode" badge while it is on.
-
 ### Connecting to a server
 
 Copy `.env.example` to `.env.local` and set the WebSocket URL:
@@ -31,6 +22,20 @@ EXPO_PUBLIC_LINK_URL=wss://your-server.example.com
 ```
 
 Restart `npx expo start` and reload the app. Settings → Connection shows "Live server" once the URL is picked up. The value is compiled into the app bundle, so it is public: never put a secret in it. `.env.local` is gitignored.
+
+Without a URL the app does not pair at all: the home screen shows "No server configured", and Let go and Take control both stop with an error. There is no virtual partner, so nothing connects or vibrates unless a real person joins with your code.
+
+### Building with EAS
+
+EAS Build does not upload gitignored files, so `.env.local` never reaches a cloud build. Store the URL as an EAS environment variable instead, once for each environment that `eas.json` uses:
+
+```bash
+npx eas-cli@latest env:set --name EXPO_PUBLIC_LINK_URL --value wss://your-server.example.com --environment development --visibility plaintext
+npx eas-cli@latest env:set --name EXPO_PUBLIC_LINK_URL --value wss://your-server.example.com --environment preview --visibility plaintext
+npx eas-cli@latest env:set --name EXPO_PUBLIC_LINK_URL --value wss://your-server.example.com --environment production --visibility plaintext
+```
+
+Each build profile in `eas.json` names its `environment`, and the build picks the variable up from there. For over-the-air updates, pass the environment too: `npx eas-cli@latest update --environment production`.
 
 ## Scripts
 
@@ -175,7 +180,7 @@ src/
 │   ├── receive/  Room, code sharing and playback
 │   └── settings/ Name, language and connection info, saved on the device
 ├── haptics/      Rhythm envelopes and the Android and iOS drivers
-├── link/         Protocol, WebSocket and demo clients, connection state
+├── link/         Protocol, WebSocket client, connection state
 ├── i18n/         i18next setup, language registry and translations
 ├── theme/        Colors, typography, spacing and motion
 ├── ui/           Shared components

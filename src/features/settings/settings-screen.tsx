@@ -62,13 +62,15 @@ export function SettingsScreen() {
         <Section label={t('settings.connection')}>
           <GlassCard style={styles.row}>
             <Ionicons
-              name={linkClient.mode === 'demo' ? 'sparkles-outline' : 'radio-outline'}
+              name={linkClient.mode === 'live' ? 'radio-outline' : 'cloud-offline-outline'}
               size={20}
               color={palette.rose}
             />
             <Text>
               {t(
-                linkClient.mode === 'demo' ? 'settings.connectionDemo' : 'settings.connectionLive',
+                linkClient.mode === 'live'
+                  ? 'settings.connectionLive'
+                  : 'settings.connectionMissing',
               )}
             </Text>
           </GlassCard>
