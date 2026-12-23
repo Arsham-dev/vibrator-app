@@ -21,7 +21,7 @@ Copy `.env.example` to `.env.local` and set the WebSocket URL:
 EXPO_PUBLIC_LINK_URL=wss://your-server.example.com
 ```
 
-Restart `npx expo start` and reload the app. Settings → Connection shows "Live server" once the URL is picked up. The value is compiled into the app bundle, so it is public: never put a secret in it. `.env.local` is gitignored.
+The address can also be written with `https://` (or `http://`): the app turns it into `wss://` (or `ws://`), since it is the same server either way. Restart `npx expo start` and reload the app. Settings → Connection shows "Live server" once the URL is picked up. The value is compiled into the app bundle, so it is public: never put a secret in it. `.env.local` is gitignored.
 
 Without a URL the app does not pair at all: the home screen shows "No server configured", and Let go and Take control both stop with an error. There is no virtual partner, so nothing connects or vibrates unless a real person joins with your code.
 
